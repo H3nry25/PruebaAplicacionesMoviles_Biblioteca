@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaMoviles.MainPage"
+             Title="Detalle - Libros">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,20"
+            Spacing="15">
+           
+            <Label
+                Text="Bienvenido a la App de Biblioteca"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del libro" Keyboard="Numeric" />
+            
+            <Label Text="Título" />
+            <Entry x:Name="TituloEntry" Placeholder="Ingrese el título del libro" />
+            
+            <Label Text="Editorial" />
+            <Entry x:Name="EditorialEntry" Placeholder="Ingrese la editorial del libro" />
+            
+            <Label Text="Año de Publicación" />
+            <Entry x:Name="AnioEntry" Placeholder="Ingrese el año de publicación" Keyboard="Numeric" />
+            
+            <Label Text="Páginas" />
+            <Entry x:Name="PaginasEntry" Placeholder="Ingrese el número de páginas" Keyboard="Numeric" />
+            
+            <Label Text="Precio" />
+            <Entry x:Name="PrecioEntry" Placeholder="Ingrese el precio del libro" Keyboard="Numeric" />
+            
+            <Label Text="Autor" />
+            <Entry x:Name="AutorEntry" Placeholder="Ingrese el nombre del autor" />
+            
+            <Button x:Name="cmdCrear" Text="Insertar Libro" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Leer Libro" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Libro" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Libro" Clicked="cmdBorrar_Clicked" />
+            
+            <Button x:Name="cmdVolver" Text="Volver a la página de Autores" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

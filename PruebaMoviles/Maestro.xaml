@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaMoviles.Maestro"
+             Title="Maestro - Autores">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label 
+                Text="PAGINA de MAESTRO - AUTORES"
+                FontSize="22"
+                FontAttributes="Bold"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del autor" Keyboard="Numeric" />
+
+            <Label Text="Autor" />
+            <Entry x:Name="AutorEntry" Placeholder="Ingrese el nombre del autor" />
+            
+            <Label Text="Nacionalidad" />
+            <Entry x:Name="NacionalidadEntry" Placeholder="Ingrese la nacionalidad del autor" />
+
+            <Button x:Name="cmdLeer" Text="Leer Autor y lista Libros" Clicked="cmdLeerPorAutor_Clicked" />
+            <Button x:Name="cmdVerTodos" Text="Ver Todos los Autores y Libros" Clicked="cmdVerTodos_Clicked" />
+            <Button x:Name="cmdCrear" Text="Crear Autor" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Autor" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Autor" Clicked="cmdBorrar_Clicked" />
+
+            <Label Text="Lista de Autores:" FontAttributes="Bold" Margin="0,10,0,0" />
+            <CollectionView
+                x:Name="AutoresCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="AutoresCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="5">
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                            <Label Text="{Binding Nacionalidad}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Lista de Libros:" FontAttributes="Bold" Margin="0,10,0,0" />
+            <CollectionView
+                x:Name="LibrosCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="LibrosCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="5">
+                            <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                            <Label Text="{Binding Editorial}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+            <Button x:Name="cmdNuevoLibro" Text="Nuevo Libro" Clicked="cmdNuevoLibro_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
